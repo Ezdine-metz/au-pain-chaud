@@ -1,0 +1,28 @@
+<!-- @dsCard group="Brand" viewport="700x210" subtitle="Ton chaleureux, tutoiement, gourmand" name="Voix & motifs" -->
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;font-family:var(--font-body);background:var(--color-bg);padding:20px;color:var(--color-text)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .col h5{font-size:11px;letter-spacing:var(--tracking-caps);text-transform:uppercase;margin:0 0 10px;color:var(--color-text-soft)}
+  .do,.dont{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;margin-bottom:8px;line-height:1.35}
+  .m{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+  .do .m{background:var(--sage-600)}
+  .dont .m{background:var(--confiture-500)}
+  .dont span:last-child{color:var(--color-text-soft)}
+</style></head><body>
+  <div class="grid">
+    <div class="col">
+      <h5>On dit ✓</h5>
+      <div class="do"><span class="m">✓</span><span>« Sorti du four à 7h — viens tant que c'est chaud. »</span></div>
+      <div class="do"><span class="m">✓</span><span>« Ton croissant préféré t'attend. »</span></div>
+      <div class="do"><span class="m">✓</span><span>« Fait maison, pétri ce matin. »</span></div>
+    </div>
+    <div class="col">
+      <h5>On évite ✗</h5>
+      <div class="dont"><span class="m">✗</span><span>« Nous vous proposons une gamme de produits de boulangerie. »</span></div>
+      <div class="dont"><span class="m">✗</span><span>« Offre promotionnelle exceptionnelle. »</span></div>
+      <div class="dont"><span class="m">✗</span><span>Jargon, majuscules criardes, points d'exclamation à outrance.</span></div>
+    </div>
+  </div>
+</body></html>

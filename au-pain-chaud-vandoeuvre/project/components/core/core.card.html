@@ -1,0 +1,44 @@
+<!-- @dsCard group="Components" viewport="700x300" subtitle="Button · Badge · PriceTag · Input" name="Primitives (core)" -->
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;font-family:var(--font-body);background:var(--color-bg);padding:22px;color:var(--color-text)}
+  .grp{margin-bottom:18px}
+  .lbl{font-size:10.5px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--color-text-soft);margin-bottom:10px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:var(--radius-pill);cursor:pointer;font-size:14.5px;padding:10px 20px;border:1.5px solid transparent;line-height:1.1}
+  .b-primary{background:var(--color-primary);color:var(--color-primary-contrast);border-color:var(--color-primary)}
+  .b-accent{background:var(--color-accent);color:#fff;border-color:var(--color-accent)}
+  .b-secondary{background:transparent;color:var(--crust-600);border-color:var(--color-border-strong)}
+  .b-ghost{background:transparent;color:var(--crust-600)}
+  .b-sm{font-size:13px;padding:7px 14px}
+  .badge{display:inline-flex;align-items:center;font-weight:700;font-size:11px;letter-spacing:var(--tracking-caps);text-transform:uppercase;padding:5px 11px;border-radius:var(--radius-pill);line-height:1}
+  .price{font-family:var(--font-display);font-weight:700;color:var(--color-price);font-variant-numeric:tabular-nums;font-size:20px}
+  input{font-family:var(--font-body);font-size:15px;color:var(--color-text);padding:11px 14px;border-radius:var(--radius-md);background:#fff;border:1.5px solid var(--color-border-strong);outline:none;width:220px}
+</style></head><body>
+  <div class="grp"><div class="lbl">Button — variants & tailles</div>
+    <div class="row">
+      <span class="btn b-primary">J'en prends</span>
+      <span class="btn b-accent">Commander</span>
+      <span class="btn b-secondary">Voir la carte</span>
+      <span class="btn b-ghost">Annuler</span>
+      <span class="btn b-primary b-sm">Petit</span>
+    </div>
+  </div>
+  <div class="grp"><div class="lbl">Badge — teintes</div>
+    <div class="row">
+      <span class="badge" style="background:var(--paper-200);color:var(--crust-600)">Sorti du four</span>
+      <span class="badge" style="background:#E8EDD9;color:var(--sage-600)">Bio</span>
+      <span class="badge" style="background:#F6E0DE;color:var(--confiture-600)">Nouveau</span>
+      <span class="badge" style="background:#FBEEC8;color:#8A6410">Pur beurre</span>
+      <span class="badge" style="background:var(--crust-500);color:var(--paper-50)">Best-seller</span>
+    </div>
+  </div>
+  <div class="grp"><div class="lbl">PriceTag & Input</div>
+    <div class="row">
+      <span class="price">1<span style="font-size:.7em">,30</span><span style="font-size:.7em">&nbsp;€</span></span>
+      <span class="price" style="font-size:28px">4<span style="font-size:.7em">,50</span><span style="font-size:.7em">&nbsp;€</span></span>
+      <input placeholder="Ton e-mail" />
+    </div>
+  </div>
+</body></html>

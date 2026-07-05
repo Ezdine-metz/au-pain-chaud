@@ -1,0 +1,27 @@
+/* Au Pain Chaud — Spacing & layout
+   Base 4px. Rythme généreux et aéré, comme une belle vitrine. */
+:root {
+  --space-0:  0;
+  --space-1:  0.25rem;  /* 4  */
+  --space-2:  0.5rem;   /* 8  */
+  --space-3:  0.75rem;  /* 12 */
+  --space-4:  1rem;     /* 16 */
+  --space-5:  1.5rem;   /* 24 */
+  --space-6:  2rem;     /* 32 */
+  --space-7:  2.5rem;   /* 40 */
+  --space-8:  3rem;     /* 48 */
+  --space-10: 4rem;     /* 64 */
+  --space-12: 6rem;     /* 96 */
+  --space-16: 8rem;     /* 128 */
+
+  /* Rayons — doux et chaleureux, jamais anguleux */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+
+  /* Largeurs de contenu */
+  --container:     1200px;
+  --container-narrow: 720px;
+}

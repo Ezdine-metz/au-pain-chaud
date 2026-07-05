@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Au Pain Chaud">
+  <defs>
+    <path id="apc-top" d="M120 120 m-88,0 a88,88 0 0 1 176,0" fill="none"></path>
+    <path id="apc-bot" d="M120 120 m88,0 a88,88 0 0 1 -176,0" fill="none"></path>
+  </defs>
+  
+  <circle cx="120" cy="120" r="116" fill="#FCF6EA"></circle>
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#A5641F" stroke-width="3"></circle>
+  <circle cx="120" cy="120" r="86" fill="none" stroke="#A5641F" stroke-width="1.5"></circle>
+
+  
+  <g fill="#5A3618" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-weight="600" letter-spacing="4">
+    <text font-size="15">
+      <textPath href="#apc-top" startOffset="50%" text-anchor="middle">AU PAIN CHAUD</textPath>
+    </text>
+    <text font-size="11" letter-spacing="3">
+      <textPath href="#apc-bot" startOffset="50%" text-anchor="middle">•  BOULANGERIE •  PÂTISSERIE •</textPath>
+    </text>
+  </g>
+
+  
+  <g stroke="#C27C33" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M120 150 C120 130 120 108 120 92"></path>
+    
+    <path d="M120 100 C112 96 106 100 104 108"></path>
+    <path d="M120 112 C112 108 106 112 104 120"></path>
+    <path d="M120 124 C112 120 106 124 104 132"></path>
+    
+    <path d="M120 100 C128 96 134 100 136 108"></path>
+    <path d="M120 112 C128 108 134 112 136 120"></path>
+    <path d="M120 124 C128 120 134 124 136 132"></path>
+    
+    <path d="M120 92 C116 86 116 82 118 78"></path>
+    <path d="M120 92 C124 86 124 82 122 78"></path>
+  </g>
+
+  
+  <text x="120" y="176" text-anchor="middle" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-weight="700" font-size="30" fill="#A5641F" letter-spacing="2">A·P·C</text>
+</svg>

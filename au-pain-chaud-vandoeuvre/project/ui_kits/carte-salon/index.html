@@ -1,0 +1,123 @@
+<!-- @dsCard group="Carte" viewport="794x900" subtitle="Menu imprimable A4 — salon de thé & boulangerie" name="Carte (menu imprimable)" -->
+<!-- @startingPoint section="Carte" subtitle="Menu A4 prêt à imprimer" viewport="794x1123" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Au Pain Chaud — La Carte</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#8a6d4a;padding:28px;font-family:var(--font-body);display:flex;justify-content:center}
+  @media print{ body{background:none;padding:0} }
+  @page{ size:A4; margin:0 }
+  .sheet{width:794px;min-height:1123px;background:
+      var(--paper-grain),
+      linear-gradient(0deg, var(--paper-100), var(--paper-50));
+    background-size:16px 16px, cover;
+    padding:52px 56px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;color:var(--color-text)}
+  .frame{position:absolute;inset:22px;border:1.5px solid var(--kraft-400);border-radius:6px;pointer-events:none}
+  .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(205,177,131,.5);border-radius:4px}
+  .head{text-align:center;position:relative;z-index:1}
+  .seal{margin:0 auto 10px}
+  .kicker{font-family:var(--font-script);font-size:30px;color:var(--confiture-500);line-height:1}
+  .title{font-family:var(--font-display);font-weight:800;font-size:56px;letter-spacing:-.01em;margin:2px 0 0;color:var(--crust-600)}
+  .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 0;color:var(--kraft-500)}
+  .rule .ln{height:1.5px;width:90px;background:currentColor}
+  .rule .d{width:6px;height:6px;background:var(--crust-400);border-radius:50%;transform:rotate(45deg)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;margin-top:34px;position:relative;z-index:1}
+  .cat{break-inside:avoid;margin-bottom:22px}
+  .cat h3{font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--crust-600);margin:0 0 3px;display:flex;align-items:center;gap:10px}
+  .cat h3::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--kraft-400) 0 5px,transparent 5px 11px);opacity:.6}
+  .cat .note{font-family:var(--font-script);font-size:18px;color:var(--confiture-500);margin-bottom:6px}
+  .row{display:flex;align-items:baseline;gap:9px;padding:6px 0}
+  .row .n{font-weight:600;font-size:15px}
+  .row .desc{font-size:12px;color:var(--color-text-soft)}
+  .row .lead{flex:1;border-bottom:1.5px dotted var(--kraft-500);transform:translateY(-4px);min-width:16px}
+  .row .p{font-family:var(--font-display);font-weight:700;color:var(--color-price);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+  .foot{position:absolute;left:56px;right:56px;bottom:44px;text-align:center;z-index:1}
+  .foot .band{height:1px;background:var(--kraft-400);margin-bottom:14px}
+  .foot .nm{font-family:var(--font-display);font-weight:700;color:var(--crust-600);font-size:16px}
+  .foot .meta{font-size:12.5px;color:var(--color-text-muted);margin-top:4px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="frame"></div>
+    <div class="head">
+      <svg class="seal" viewBox="0 0 88 88" width="66" height="66" aria-hidden="true">
+        <circle cx="44" cy="44" r="42" fill="#A5641F"/>
+        <g stroke="#FCF6EA" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <path d="M44 62 L44 30"/><path d="M44 36 C37 32 32 36 30 43"/><path d="M44 46 C37 42 32 46 30 53"/>
+          <path d="M44 36 C51 32 56 36 58 43"/><path d="M44 46 C51 42 56 46 58 53"/>
+          <path d="M44 30 C40 25 40 22 42 19"/><path d="M44 30 C48 25 48 22 46 19"/>
+        </g>
+      </svg>
+      <div class="kicker">la maison Au Pain Chaud</div>
+      <h1 class="title">La Carte</h1>
+      <div class="rule"><span class="ln"></span><span class="d"></span><span class="ln"></span></div>
+    </div>
+
+    <div class="cols" id="cols"></div>
+
+    <div class="foot">
+      <div class="band"></div>
+      <div class="nm">Au Pain Chaud · Boulangerie · Pâtisserie · Salon de thé</div>
+      <div class="meta">12 rue des Boulangers, 75011 Paris — 01 43 00 00 00 — Mar au Dim dès 6h30</div>
+    </div>
+  </div>
+
+<script>
+  const cats = [
+    {t:'Viennoiseries', note:'sorties du four toute la matinée', items:[
+      ['Croissant au beurre','pur beurre AOP','1,30'],
+      ['Pain au chocolat','','1,40'],
+      ['Pain aux raisins','crème pâtissière','1,80'],
+      ['Chausson aux pommes','','1,80'],
+      ['Chouquettes (x6)','','2,50']
+    ]},
+    {t:'Nos pains', note:'', items:[
+      ['Baguette de tradition','','1,20'],
+      ['Pain de campagne','au levain','3,20'],
+      ['Pain complet','bio T110','3,40'],
+      ['Pain aux céréales','5 graines','3,60'],
+      ['Fougasse aux olives','','3,80']
+    ]},
+    {t:'Pâtisseries', note:'la vitrine change au fil des saisons', items:[
+      ['Éclair au chocolat','','3,80'],
+      ['Tarte au citron','meringuée','4,20'],
+      ['Paris-Brest','praliné maison','4,50'],
+      ['Fraisier','de saison','4,80'],
+      ['Flan à l\'ancienne','','3,50']
+    ]},
+    {t:'Salon de thé', note:'à savourer sur place', items:[
+      ['Café / Expresso','','1,80'],
+      ['Grand crème','','3,20'],
+      ['Chocolat chaud','chantilly maison','4,20'],
+      ['Théière (2 tasses)','','5,00'],
+      ['Formule goûter','boisson + pâtisserie','6,50']
+    ]},
+    {t:'Le déjeuner', note:'', items:[
+      ['Jambon-beurre','','4,50'],
+      ['Poulet crudités','','5,20'],
+      ['Végé chèvre-miel','','5,50'],
+      ['Quiche lorraine','','4,80'],
+      ['Formule midi','sandwich + boisson + dessert','9,90']
+    ]},
+    {t:'Sur commande', note:'48h à l\'avance', items:[
+      ['Gâteau d\'anniversaire','dès','24,00'],
+      ['Galette des rois','6 personnes','18,00'],
+      ['Buffet salé','par personne','7,50']
+    ]}
+  ];
+  document.getElementById('cols').innerHTML = cats.map(function(c){
+    const rows = c.items.map(function(it){
+      return '<div class="row"><span class="n">'+it[0]+'</span>'+
+        (it[1]?'<span class="desc">'+it[1]+'</span>':'')+
+        '<span class="lead"></span><span class="p">'+it[2]+' €</span></div>';
+    }).join('');
+    return '<div class="cat"><h3>'+c.t+'</h3>'+(c.note?'<div class="note">'+c.note+'</div>':'')+rows+'</div>';
+  }).join('');
+</script>
+</body>
+</html>

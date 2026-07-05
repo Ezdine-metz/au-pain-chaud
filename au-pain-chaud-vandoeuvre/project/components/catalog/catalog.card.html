@@ -1,0 +1,52 @@
+<!-- @dsCard group="Components" viewport="700x360" subtitle="ProductCard · SectionHeading" name="Catalogue" -->
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;font-family:var(--font-body);background:var(--color-bg);padding:22px;color:var(--color-text)}
+  .head{margin-bottom:18px}
+  .eyebrow{font-family:var(--font-script);font-size:26px;color:var(--color-accent);line-height:1}
+  .title{font-family:var(--font-display);font-weight:800;font-size:34px;margin:0;letter-spacing:var(--tracking-tight)}
+  .under{width:54px;height:3px;border-radius:3px;background:var(--crust-400);margin-top:10px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .ph{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(120% 100% at 50% 0%, var(--kraft-300), var(--paper-200));position:relative}
+  .badge{position:absolute;top:10px;left:10px;font-weight:700;font-size:10px;letter-spacing:var(--tracking-caps);text-transform:uppercase;padding:5px 10px;border-radius:var(--radius-pill);background:var(--paper-50);color:var(--crust-600)}
+  .body{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .nm{font-family:var(--font-display);font-weight:700;font-size:17px;margin:0}
+  .ds{font-size:13px;color:var(--color-text-muted);margin:0;line-height:1.4}
+  .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+  .price{font-family:var(--font-display);font-weight:700;color:var(--color-price);font-variant-numeric:tabular-nums;font-size:19px}
+  .add{font-weight:700;font-size:12.5px;color:var(--color-primary-contrast);background:var(--color-primary);border:none;border-radius:var(--radius-pill);padding:7px 13px}
+</style></head><body>
+  <div class="head">
+    <div class="eyebrow">tout chaud</div>
+    <h2 class="title">Nos viennoiseries</h2>
+    <div class="under"></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="ph"><span class="badge">Sorti du four</span>
+        <svg viewBox="0 0 88 88" width="44" height="44" style="opacity:.5"><g stroke="var(--crust-500)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M44 64 L44 28"/><path d="M44 34 C36 30 30 34 28 42"/><path d="M44 45 C36 41 30 45 28 53"/><path d="M44 34 C52 30 58 34 60 42"/><path d="M44 45 C52 41 58 45 60 53"/><path d="M44 28 C40 22 40 19 42 16"/><path d="M44 28 C48 22 48 19 46 16"/></g></svg>
+      </div>
+      <div class="body"><h3 class="nm">Croissant au beurre</h3><p class="ds">Pur beurre AOP, feuilletage maison.</p>
+        <div class="foot"><span class="price">1<span style="font-size:.7em">,30&nbsp;€</span></span><button class="add">J'en prends</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ph">
+        <svg viewBox="0 0 88 88" width="44" height="44" style="opacity:.5"><g stroke="var(--crust-500)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M44 64 L44 28"/><path d="M44 34 C36 30 30 34 28 42"/><path d="M44 45 C36 41 30 45 28 53"/><path d="M44 34 C52 30 58 34 60 42"/><path d="M44 45 C52 41 58 45 60 53"/><path d="M44 28 C40 22 40 19 42 16"/><path d="M44 28 C48 22 48 19 46 16"/></g></svg>
+      </div>
+      <div class="body"><h3 class="nm">Pain au chocolat</h3><p class="ds">Deux barres de chocolat noir.</p>
+        <div class="foot"><span class="price">1<span style="font-size:.7em">,40&nbsp;€</span></span><button class="add">J'en prends</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ph"><span class="badge" style="background:#F6E0DE;color:var(--confiture-600)">Nouveau</span>
+        <svg viewBox="0 0 88 88" width="44" height="44" style="opacity:.5"><g stroke="var(--crust-500)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M44 64 L44 28"/><path d="M44 34 C36 30 30 34 28 42"/><path d="M44 45 C36 41 30 45 28 53"/><path d="M44 34 C52 30 58 34 60 42"/><path d="M44 45 C52 41 58 45 60 53"/><path d="M44 28 C40 22 40 19 42 16"/><path d="M44 28 C48 22 48 19 46 16"/></g></svg>
+      </div>
+      <div class="body"><h3 class="nm">Chausson aux pommes</h3><p class="ds">Pommes fondantes, pointe de cannelle.</p>
+        <div class="foot"><span class="price">1<span style="font-size:.7em">,80&nbsp;€</span></span><button class="add">J'en prends</button></div>
+      </div>
+    </div>
+  </div>
+</body></html>

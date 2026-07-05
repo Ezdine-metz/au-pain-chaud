@@ -1,0 +1,122 @@
+<!-- @dsCard group="Print" viewport="900x620" subtitle="Carte de visite, sac kraft & étiquettes" name="Éléments print" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Au Pain Chaud — Print</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-body);color:var(--color-text);
+    background:
+      radial-gradient(60% 80% at 80% 0%, rgba(234,185,78,.18), transparent 60%),
+      var(--paper-100);
+    padding:40px}
+  .grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .label{font-size:11px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--color-text-soft);margin-bottom:12px;font-weight:700}
+
+  /* Business cards */
+  .cards{display:flex;flex-direction:column;gap:16px}
+  .bc{width:100%;aspect-ratio:85/55;border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;position:relative}
+  .bc-front{background:
+      var(--paper-grain),
+      linear-gradient(135deg, var(--paper-50), var(--paper-200));
+    background-size:14px 14px, cover;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;border:1px solid var(--kraft-400)}
+  .bc-front .nm{font-family:var(--font-display);font-weight:800;font-size:26px;color:var(--crust-600);line-height:1;white-space:nowrap}
+  .bc-front .sig{font-family:var(--font-script);font-size:19px;color:var(--confiture-500);margin-top:2px;white-space:nowrap}
+  .bc-front .sub{font-size:9.5px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--espresso-700);margin-top:9px}
+  .bc-back{background:var(--crust-500);color:var(--paper-50);display:flex;flex-direction:column;justify-content:center;padding:22px 26px;gap:3px}
+  .bc-back .t{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--butter-400)}
+  .bc-back .l{font-size:12px;color:rgba(252,246,234,.9);line-height:1.55}
+  .bc-back .seal{position:absolute;right:-14px;bottom:-14px;opacity:.16}
+
+  /* Bag */
+  .bag-wrap{display:flex;flex-direction:column;gap:16px}
+  .bag{width:100%;aspect-ratio:3/4;background:
+      var(--paper-grain),
+      linear-gradient(180deg, #C99A5E, #B4884A);
+    background-size:12px 12px, cover;
+    border-radius:6px 6px 3px 3px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;padding-top:22px}
+  .bag::before{content:"";position:absolute;top:0;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg, #a9793f 0 3px, #b98a4f 3px 8px);opacity:.5;
+    -webkit-mask:radial-gradient(circle 5px at 8px 16px, transparent 96%, #000) repeat-x;mask:radial-gradient(circle 5px at 8px 16px, transparent 96%, #000) repeat-x}
+  .bag .content{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 20px}
+  .bag .nm{font-family:var(--font-display);font-weight:800;font-size:30px;color:var(--espresso-900);line-height:1;margin-top:8px;white-space:nowrap}
+  .bag .sig{font-family:var(--font-script);font-size:22px;color:var(--confiture-600);margin-top:4px}
+  .bag .addr{font-size:10.5px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--espresso-800);margin-top:auto;position:absolute;bottom:22px;left:0;right:0}
+
+  /* Stickers */
+  .stickers{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+  .sticker{width:118px;height:118px;border-radius:50%;background:var(--paper-50);border:2px dashed var(--kraft-500);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--shadow-md);padding:10px}
+  .sticker.solid{background:var(--confiture-500);border-style:solid;border-color:var(--confiture-600);color:var(--paper-50)}
+  .sticker.sage{background:var(--sage-500);border-color:var(--sage-600);color:var(--paper-50)}
+  .sticker .big{font-family:var(--font-display);font-weight:800;font-size:15px;line-height:1.05}
+  .sticker .sm{font-family:var(--font-script);font-size:18px;margin-top:2px}
+  .sticker .tiny{font-size:8.5px;letter-spacing:var(--tracking-caps);text-transform:uppercase;margin-top:5px;opacity:.85}
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div>
+      <div class="label">Carte de visite · recto / verso</div>
+      <div class="cards">
+        <div class="bc bc-front">
+          <svg viewBox="0 0 88 88" width="40" height="40" style="margin-bottom:8px" aria-hidden="true">
+            <circle cx="44" cy="44" r="42" fill="#A5641F"/>
+            <g stroke="#FCF6EA" stroke-width="2.2" stroke-linecap="round" fill="none">
+              <path d="M44 62 L44 30"/><path d="M44 36 C37 32 32 36 30 43"/><path d="M44 46 C37 42 32 46 30 53"/>
+              <path d="M44 36 C51 32 56 36 58 43"/><path d="M44 46 C51 42 56 46 58 53"/>
+              <path d="M44 30 C40 25 40 22 42 19"/><path d="M44 30 C48 25 48 22 46 19"/>
+            </g>
+          </svg>
+          <div class="nm">Au Pain Chaud</div>
+          <div class="sig">le bon pain, chaque matin</div>
+          <div class="sub">Boulangerie · Pâtisserie</div>
+        </div>
+        <div class="bc bc-back">
+          <div class="t">Passe nous voir</div>
+          <div class="l">12, rue des Boulangers — 75011 Paris<br>01 43 00 00 00 · bonjour@aupainchaud.fr<br>Mar–Sam 6h30–19h30 · Dim 7h–13h</div>
+          <svg class="seal" viewBox="0 0 88 88" width="96" height="96" aria-hidden="true">
+            <circle cx="44" cy="44" r="42" fill="#FCF6EA"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="label" style="margin-top:26px">Étiquettes &amp; stickers</div>
+      <div class="stickers">
+        <div class="sticker">
+          <div class="big">Fait<br>maison</div>
+          <div class="tiny">ce matin</div>
+        </div>
+        <div class="sticker solid">
+          <div class="sm" style="font-size:22px">merci&nbsp;!</div>
+          <div class="tiny">à bientôt</div>
+        </div>
+        <div class="sticker sage">
+          <div class="big">Bio &amp;<br>local</div>
+          <div class="tiny">farine française</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bag-wrap">
+      <div class="label">Sac kraft</div>
+      <div class="bag">
+        <div class="content">
+          <svg viewBox="0 0 88 88" width="58" height="58" aria-hidden="true">
+            <circle cx="44" cy="44" r="42" fill="none" stroke="#2A1B10" stroke-width="2.5"/>
+            <g stroke="#2A1B10" stroke-width="2.4" stroke-linecap="round" fill="none">
+              <path d="M44 64 L44 28"/><path d="M44 34 C36 30 30 34 28 42"/><path d="M44 45 C36 41 30 45 28 53"/>
+              <path d="M44 34 C52 30 58 34 60 42"/><path d="M44 45 C52 41 58 45 60 53"/>
+              <path d="M44 28 C40 22 40 19 42 16"/><path d="M44 28 C48 22 48 19 46 16"/>
+            </g>
+          </svg>
+          <div class="nm">Au Pain Chaud</div>
+          <div class="sig">le bon pain du quartier</div>
+        </div>
+        <div class="addr">12 rue des Boulangers · Paris 11ᵉ</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

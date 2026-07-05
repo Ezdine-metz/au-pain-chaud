@@ -1,0 +1,63 @@
+/* Au Pain Chaud — Colors
+   Palette rustique chaleureuse : papier kraft, bois, croûte dorée, confiture.
+   Base scales first, then semantic aliases. */
+:root {
+  /* --- Papier / crème (neutres chauds) --- */
+  --paper-50:  #FCF6EA; /* fond de page, crème */
+  --paper-100: #F7EDD9;
+  --paper-200: #EFE0C4; /* kraft clair */
+  --kraft-300: #E2CDA6; /* kraft */
+  --kraft-400: #CDB183; /* kraft foncé, bordure marquée */
+  --kraft-500: #B4955F;
+
+  /* --- Croûte / bois (bruns) --- */
+  --crust-300:   #DA9A54; /* croûte claire */
+  --crust-400:   #C27C33; /* croûte dorée — accent */
+  --crust-500:   #A5641F; /* brun principal */
+  --crust-600:   #834D17;
+  --espresso-700:#5A3618; /* brun profond */
+  --espresso-800:#3D2513;
+  --espresso-900:#241109; /* presque noir, texte */
+
+  /* --- Accents gourmands --- */
+  --confiture-400: #C24A45;
+  --confiture-500: #A8322E; /* rouge confiture — CTA / prix */
+  --confiture-600: #872722;
+  --fig-500:       #6D3A4C; /* prune / figue */
+  --sage-400:      #93A06E;
+  --sage-500:      #7C875A; /* vert — fraîcheur / sandwich */
+  --sage-600:      #63704A;
+  --butter-300:    #F2D07A;
+  --butter-400:    #EAB94E; /* jaune beurre — surbrillance */
+
+  /* --- Aliases sémantiques --- */
+  --color-bg:            var(--paper-50);
+  --color-bg-warm:       var(--paper-100);
+  --color-surface:       #FFFFFF;
+  --color-surface-warm:  var(--paper-100);
+  --color-surface-kraft: var(--kraft-300);
+
+  --color-text:          var(--espresso-900);
+  --color-text-muted:    var(--espresso-700);
+  --color-text-soft:     #856545;
+  --color-text-oncrust:  var(--paper-50);
+
+  --color-border:        var(--kraft-300);
+  --color-border-strong: var(--kraft-400);
+
+  --color-primary:          var(--crust-500);
+  --color-primary-hover:    var(--crust-600);
+  --color-primary-contrast: var(--paper-50);
+
+  --color-accent:        var(--confiture-500);
+  --color-accent-hover:  var(--confiture-600);
+  --color-fresh:         var(--sage-500);
+  --color-highlight:     var(--butter-400);
+
+  --color-price:         var(--confiture-500);
+
+  /* états sémantiques (usage discret) */
+  --color-success: var(--sage-600);
+  --color-warning: var(--crust-400);
+  --color-danger:  var(--confiture-600);
+}

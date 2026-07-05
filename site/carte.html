@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte — Au Pain Chaud, boulangerie à Nancy</title>
+<meta name="description" content="La carte de la boulangerie Au Pain Chaud à Nancy : viennoiseries, pains au levain, pâtisseries maison, déjeuner sur le pouce et commandes. Tout est fait sur place.">
+<link rel="canonical" href="https://www.aupainchaud-nancy.fr/carte.html">
+<meta name="theme-color" content="#241109">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Au Pain Chaud">
+<meta property="og:title" content="La carte — Au Pain Chaud, Nancy">
+<meta property="og:description" content="Viennoiseries, pains au levain, pâtisseries maison et déjeuner. Tout est fait sur place.">
+<meta property="og:url" content="https://www.aupainchaud-nancy.fr/carte.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "@id": "https://www.aupainchaud-nancy.fr/#bakery",
+  "name": "Au Pain Chaud",
+  "url": "https://www.aupainchaud-nancy.fr/",
+  "telephone": "+33771032161",
+  "priceRange": "€",
+  "address": { "@type": "PostalAddress", "streetAddress": "5 rue du Général Duroc", "addressLocality": "Nancy", "postalCode": "54000", "addressCountry": "FR" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <span class="caps hide-sm" id="edition-date">Nancy · Édition du jour</span>
+      <span class="live" id="live"><span class="lamp"></span><span id="live-text">Horaires sur la page contact</span></span>
+      <span class="caps hide-sm">Tout est fait sur place</span>
+    </div>
+    <div class="masthead-bar">
+      <a class="nameplate" href="index.html" aria-label="Au Pain Chaud — accueil">
+        <svg class="seal" viewBox="0 0 88 88" width="46" height="46" aria-hidden="true">
+          <circle cx="44" cy="44" r="42" fill="#241109"/>
+          <circle cx="44" cy="44" r="42" fill="none" stroke="#EAB94E" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <g stroke="#FCF6EA" stroke-width="2.4" stroke-linecap="round" fill="none">
+            <path d="M44 62 L44 30"/><path d="M44 36 C37 32 32 36 30 43"/><path d="M44 46 C37 42 32 46 30 53"/>
+            <path d="M44 36 C51 32 56 36 58 43"/><path d="M44 46 C51 42 56 46 58 53"/>
+            <path d="M44 30 C40 25 40 22 42 19"/><path d="M44 30 C48 25 48 22 46 19"/>
+          </g>
+        </svg>
+        <span><span class="word">Au Pain Chaud</span><span class="kick">Boulangerie — Pâtisserie · Nancy</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+      <nav class="main" id="menu" aria-label="Navigation principale">
+        <a class="navlink" href="index.html">L'accueil</a>
+        <a class="navlink" href="carte.html" aria-current="page">La carte</a>
+        <a class="navlink" href="contact.html">Nous trouver</a>
+        <a class="btn btn--blood" href="tel:+33771032161">Appeler</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head wrap">
+    <p class="issue">à déguster sur place ou à emporter</p>
+    <h1>La carte</h1>
+    <p>Tout est fait maison, ici même à Nancy. Les prix, on les garde tout doux — le bon pain, c'est pour tout le quartier.</p>
+  </section>
+  <div class="wrap">
+    <div class="menu-cols" id="menu-cols"></div>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="word">Au Pain Chaud</div>
+        <div class="sig">le bon pain, chaque matin</div>
+        <p>Boulangerie · Pâtisserie artisanale, 5 rue du Général Duroc, au cœur de Nancy. Pétri et cuit sur place.</p>
+      </div>
+      <div>
+        <h3>La maison</h3>
+        <a href="index.html">L'accueil</a>
+        <a href="carte.html">La carte</a>
+        <a href="contact.html">Nous trouver</a>
+      </div>
+      <div>
+        <h3>Le comptoir</h3>
+        <a href="tel:+33771032161">07 71 03 21 61</a>
+        <a href="mailto:bonjour@aupainchaud-nancy.fr">Nous écrire</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=48.67218,6.17338" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+    </div>
+    <div class="imprint">
+      <span>© 2026 Au Pain Chaud — Nancy. Imprimé frais chaque matin.</span>
+      <span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // TODO : remplacer par la vraie carte et les vrais prix de la boulangerie.
+  var menu = [
+    { cat:'Viennoiseries', note:'sorties du four toute la matinée', items:[
+      ['Croissant au beurre','pur beurre','1,30'],
+      ['Pain au chocolat','chocolat noir','1,40'],
+      ['Chausson aux pommes','pommes & cannelle','1,80'],
+      ['Pain aux raisins','crème pâtissière','1,80'],
+      ['Chouquettes (x6)','sucre perlé','2,50']
+    ]},
+    { cat:'Nos pains', note:'', items:[
+      ['Baguette de tradition','','1,20'],
+      ['Pain de campagne','au levain, 500 g','3,20'],
+      ['Pain complet','farine T110','3,40'],
+      ['Pain aux céréales','5 graines','3,60'],
+      ['Fougasse aux olives','','3,80']
+    ]},
+    { cat:'Pâtisseries', note:'la vitrine change au fil des saisons', items:[
+      ['Éclair au chocolat','','3,80'],
+      ['Tarte au citron meringuée','','4,20'],
+      ['Paris-Brest','praliné maison','4,50'],
+      ['Fraisier (part)','de saison','4,80'],
+      ['Flan pâtissier','à l\'ancienne','3,50']
+    ]},
+    { cat:'Le déjeuner', note:'le midi, sur le pouce', items:[
+      ['Jambon-beurre','','4,50'],
+      ['Poulet crudités','','5,20'],
+      ['Végé chèvre-miel','','5,50'],
+      ['Quiche lorraine','','4,80'],
+      ['Formule midi','sandwich + boisson + dessert','9,90']
+    ]},
+    { cat:'Sur commande', note:'48h à l\'avance, un coup de fil suffit', items:[
+      ['Gâteau d\'anniversaire','dès','24,00'],
+      ['Galette des rois (6 pers.)','','18,00'],
+      ['Buffet salé (par pers.)','','7,50'],
+      ['Pièce montée','sur devis','sur devis']
+    ]}
+  ];
+  function menuCol(m, i) {
+    var num = ('0' + (i + 1)).slice(-2);
+    var rows = m.items.map(function (it) {
+      return '<div class="mrow"><span class="mn">' + it[0] + '</span>' +
+        (it[1] ? '<span class="md">' + it[1] + '</span>' : '') +
+        '<span class="leader"></span><span class="mp">' + (it[2] === 'sur devis' ? 'sur devis' : it[2] + ' €') + '</span></div>';
+    }).join('');
+    return '<section class="mcat"><h2>' + m.cat + '<span class="c">nº ' + num + '</span></h2>' +
+      (m.note ? '<div class="mnote">' + m.note + '</div>' : '') +
+      '<div style="margin-top:8px">' + rows + '</div></section>';
+  }
+  var half = Math.ceil(menu.length / 2);
+  var colA = menu.slice(0, half).map(function (m, i) { return menuCol(m, i); }).join('');
+  var colB = menu.slice(half).map(function (m, i) { return menuCol(m, i + half); }).join('');
+  document.getElementById('menu-cols').innerHTML = '<div>' + colA + '</div><div>' + colB + '</div>';
+</script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

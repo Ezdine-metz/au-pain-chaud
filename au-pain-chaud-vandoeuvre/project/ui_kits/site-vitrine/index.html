@@ -1,0 +1,487 @@
+<!-- @dsCard group="Site vitrine" viewport="1280x760" subtitle="Accueil · La carte · Contact — click-through" name="Site vitrine" -->
+<!-- @startingPoint section="Site vitrine" subtitle="Page d'accueil boulangerie complète" viewport="1280x900" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Au Pain Chaud — Boulangerie · Pâtisserie</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-body);color:var(--color-text);background:var(--color-bg)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:var(--font-display);margin:0}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(252,246,234,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-border)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .nm{font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--crust-500);line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
+  .brand .sub{font-family:var(--font-script);font-size:15px;color:var(--confiture-500);line-height:1}
+  nav.main{display:flex;gap:6px;align-items:center}
+  .navlink{font-weight:600;font-size:15px;color:var(--espresso-700);padding:9px 14px;border-radius:var(--radius-pill);cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+  .navlink:hover{background:var(--paper-200)}
+  .navlink.active{color:var(--crust-600);background:var(--paper-200)}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;border-radius:var(--radius-sm);cursor:pointer;border:1.5px solid transparent;font-size:14px;letter-spacing:.02em;padding:13px 24px;line-height:1;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur-fast) var(--ease)}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--color-primary);color:var(--color-primary-contrast);border-color:var(--color-primary);box-shadow:0 2px 0 var(--espresso-700)}
+  .btn-primary:hover{background:var(--color-primary-hover);border-color:var(--color-primary-hover)}
+  .btn-accent{background:var(--color-accent);color:#fff;border-color:var(--color-accent);box-shadow:0 2px 0 var(--confiture-600)}
+  .btn-accent:hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover)}
+  .btn-secondary{background:transparent;color:var(--crust-600);border-color:var(--color-border-strong)}
+  .btn-secondary:hover{background:var(--paper-100);border-color:var(--crust-500)}
+
+  .screen{display:none}
+  .screen.active{display:block}
+
+  /* Hero */
+  .hero{position:relative;background:var(--paper-100);overflow:hidden;border-bottom:1px solid var(--color-border)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+  .eyebrow{font-family:var(--font-script);font-size:30px;color:var(--confiture-500);line-height:1}
+  .hero h1{font-size:clamp(40px,5.4vw,66px);font-weight:700;line-height:1.05;letter-spacing:-.015em;margin:6px 0 0}
+  .hero p.lead{font-size:19px;line-height:1.6;color:var(--color-text-muted);margin:18px 0 26px;max-width:44ch}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-visual{position:relative;aspect-ratio:4/5;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--paper-200)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-badge{position:absolute;bottom:20px;left:20px;background:var(--paper-50);border-radius:var(--radius-lg);padding:12px 16px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px}
+  .hero-badge .big{font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--crust-500);line-height:1}
+  .hero-badge .t{font-size:12px;color:var(--color-text-muted);line-height:1.2}
+
+  /* Strip */
+  .strip{background:var(--espresso-800);color:var(--paper-100)}
+  .strip .wrap{display:flex;gap:40px;align-items:center;justify-content:center;padding:16px 32px;flex-wrap:wrap;font-size:14.5px}
+  .strip .it{display:flex;align-items:center;gap:9px;font-weight:500}
+  .strip .dot{width:6px;height:6px;border-radius:50%;background:var(--butter-400)}
+
+  section.block{padding:72px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head .eb{font-family:var(--font-script);font-size:27px;color:var(--color-accent);line-height:1}
+  .sec-head h2{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-.01em;margin:2px 0 0}
+  .sec-head .under{width:56px;height:3px;border-radius:3px;background:var(--crust-400);margin-top:12px}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform var(--dur) var(--ease-soft),box-shadow var(--dur) var(--ease);cursor:pointer}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .ph{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--paper-200)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-slow) var(--ease)}
+  .card:hover .ph img{transform:scale(1.045)}
+  .badge{position:absolute;top:10px;left:10px;font-weight:700;font-size:10px;letter-spacing:var(--tracking-caps);text-transform:uppercase;padding:5px 10px;border-radius:var(--radius-pill);background:var(--paper-50);color:var(--crust-600)}
+  .pbody{padding:15px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .pbody h3{font-size:17px;font-weight:700;line-height:1.2}
+  .pbody p{margin:0;font-size:13px;color:var(--color-text-muted);line-height:1.4}
+  .pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+  .price{font-family:var(--font-display);font-weight:700;color:var(--color-price);font-variant-numeric:tabular-nums;font-size:19px}
+  .add{font-weight:600;font-size:12px;letter-spacing:.03em;color:var(--color-primary-contrast);background:var(--crust-500);border:none;border-radius:var(--radius-sm);padding:9px 15px;cursor:pointer;transition:background var(--dur) var(--ease)}
+  .add:hover{background:var(--crust-600)}
+
+  /* Salon teaser */
+  .salon{background:var(--paper-200)}
+  .salon .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:72px 32px}
+  .salon-visual{aspect-ratio:5/4;border-radius:var(--radius-lg);overflow:hidden;background:var(--kraft-300);box-shadow:var(--shadow-lg)}
+  .salon-visual img{width:100%;height:100%;object-fit:cover;display:block}
+  .salon h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.01em;margin:6px 0 14px}
+  .salon p{font-size:17px;line-height:1.65;color:var(--color-text-muted);margin:0 0 22px;max-width:46ch}
+
+  /* Info band */
+  .info{background:var(--espresso-900);color:var(--paper-100)}
+  .info .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:56px 32px}
+  .info h4{font-family:var(--font-display);font-size:17px;color:var(--butter-400);margin:0 0 10px}
+  .info p{margin:0;font-size:15px;line-height:1.7;color:rgba(247,237,217,.82)}
+
+  /* Newsletter */
+  .news{padding:64px 0}
+  .news-box{background:var(--color-surface);border:1.5px solid var(--color-border-strong);border-radius:var(--radius-xl);padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;box-shadow:var(--shadow-md)}
+  .news-box h2{font-size:30px;font-weight:700;margin:0 0 8px}
+  .news-box p{margin:0;color:var(--color-text-muted);font-size:15.5px;line-height:1.6}
+  .field{display:flex;gap:10px}
+  .field input{flex:1;font-family:var(--font-body);font-size:15px;padding:13px 16px;border-radius:var(--radius-pill);background:var(--paper-50);border:1.5px solid var(--color-border-strong);outline:none}
+  .field input:focus{border-color:var(--crust-500);box-shadow:var(--ring)}
+
+  /* Menu (carte) */
+  .menu-hero{background:var(--paper-100);border-bottom:1px solid var(--color-border);padding:52px 0}
+  .menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:52px;padding:64px 0}
+  .mcat{margin-bottom:38px}
+  .mcat h3{font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--crust-600);display:flex;align-items:center;gap:12px;margin:0 0 4px}
+  .mcat h3::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--kraft-400) 0 6px,transparent 6px 12px);opacity:.6}
+  .mrow{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(205,177,131,.35)}
+  .mrow .mn{font-weight:600;font-size:16px}
+  .mrow .md{font-size:13px;color:var(--color-text-soft);flex:1;line-height:1.35}
+  .mrow .leader{flex:1;border-bottom:1.5px dotted var(--kraft-400);transform:translateY(-4px)}
+  .mrow .mp{font-family:var(--font-display);font-weight:700;color:var(--color-price);font-variant-numeric:tabular-nums;font-size:16px}
+  .mnote{font-family:var(--font-script);font-size:22px;color:var(--confiture-500);margin-top:6px}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:64px 0}
+  .cinfo .line{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--color-border)}
+  .cinfo .ic{width:40px;height:40px;flex:none;border-radius:var(--radius-md);background:var(--paper-200);display:grid;place-items:center;color:var(--crust-500)}
+  .cinfo .k{font-size:12px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--color-text-soft);margin-bottom:3px}
+  .cinfo .v{font-size:16px;font-weight:600}
+  .cinfo .v small{display:block;font-weight:400;color:var(--color-text-muted);font-size:14px;margin-top:2px}
+  .map{border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);min-height:340px;position:relative;
+     background:
+       linear-gradient(0deg,rgba(124,135,90,.12),rgba(124,135,90,.12)),
+       repeating-linear-gradient(0deg,transparent 0 38px,rgba(90,54,24,.06) 38px 39px),
+       repeating-linear-gradient(90deg,transparent 0 38px,rgba(90,54,24,.06) 38px 39px),
+       var(--paper-200)}
+  .pin{position:absolute;top:44%;left:48%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+  .pin .dot{width:20px;height:20px;border-radius:50% 50% 50% 0;background:var(--confiture-500);transform:rotate(-45deg);box-shadow:var(--shadow-md)}
+  .pin .lbl{margin-top:8px;background:var(--paper-50);padding:5px 11px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;color:var(--crust-600);box-shadow:var(--shadow-sm)}
+  .form{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow-sm)}
+  .form label{display:block;font-size:13px;font-weight:600;color:var(--color-text-muted);margin-bottom:6px}
+  .form input,.form textarea{width:100%;font-family:var(--font-body);font-size:15px;padding:11px 14px;border-radius:var(--radius-md);border:1.5px solid var(--color-border-strong);background:var(--paper-50);outline:none;margin-bottom:16px}
+  .form input:focus,.form textarea:focus{border-color:var(--crust-500);box-shadow:var(--ring)}
+
+  /* Footer */
+  footer{background:var(--espresso-900);color:var(--paper-100);padding:48px 0 30px;margin-top:0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
+  footer .nm{font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--paper-50)}
+  footer .sig{font-family:var(--font-script);font-size:17px;color:var(--butter-400)}
+  footer a{color:rgba(247,237,217,.8);font-size:14px;display:block;padding:4px 0}
+  footer a:hover{color:var(--paper-50)}
+  .foot-col h5{font-size:12px;letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--butter-400);margin:0 0 10px}
+  .copy{border-top:1px solid rgba(247,237,217,.15);margin-top:30px;padding-top:18px;font-size:13px;color:rgba(247,237,217,.6)}
+
+  /* cart toast */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--espresso-800);color:var(--paper-50);padding:13px 22px;border-radius:var(--radius-pill);box-shadow:var(--shadow-lg);font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:all var(--dur) var(--ease-soft);z-index:50;display:flex;align-items:center;gap:9px}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast .n{background:var(--butter-400);color:var(--espresso-900);border-radius:var(--radius-pill);padding:2px 9px;font-weight:800}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 88 88" width="42" height="42" aria-hidden="true">
+        <circle cx="44" cy="44" r="42" fill="#A5641F"/>
+        <g stroke="#FCF6EA" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <path d="M44 62 L44 30"/><path d="M44 36 C37 32 32 36 30 43"/><path d="M44 46 C37 42 32 46 30 53"/>
+          <path d="M44 36 C51 32 56 36 58 43"/><path d="M44 46 C51 42 56 46 58 53"/>
+          <path d="M44 30 C40 25 40 22 42 19"/><path d="M44 30 C48 25 48 22 46 19"/>
+        </g>
+      </svg>
+      <div>
+        <div class="nm">Au Pain Chaud</div>
+        <div class="sub">le bon pain du quartier</div>
+      </div>
+    </div>
+    <nav class="main">
+      <span class="navlink active" data-go="accueil">Accueil</span>
+      <span class="navlink" data-go="carte">La carte</span>
+      <span class="navlink" data-go="contact">Nous trouver</span>
+      <button class="btn btn-accent" data-go="carte" style="margin-left:8px">Commander</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ ACCUEIL ============ -->
+<div class="screen active" id="accueil">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">chaque matin, dès 7h</div>
+        <h1>Le bon pain,<br>tout juste sorti<br>du four.</h1>
+        <p class="lead">Pétri, façonné et cuit sur place, comme à la maison. Viens tant que c'est chaud — on garde ton croissant préféré au chaud.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-go="carte">Voir la carte</button>
+          <button class="btn btn-secondary" data-go="contact">Nous trouver</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1623334044303-241021148842?w=1100&q=70&auto=format&fit=crop" alt="Croissants tout juste sortis du four">
+        <div class="hero-badge">
+          <span class="big">7h</span>
+          <span class="t">première<br>fournée</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span class="it"><span class="dot"></span>Farine de meunier français</span>
+      <span class="it"><span class="dot"></span>Levain maison</span>
+      <span class="it"><span class="dot"></span>Cuit sur place toute la journée</span>
+      <span class="it"><span class="dot"></span>Fait main, sans additifs</span>
+    </div>
+  </div>
+
+  <section class="block wrap">
+    <div class="sec-head">
+      <div class="eb">tout chaud</div>
+      <h2>Les préférés du quartier</h2>
+      <div class="under"></div>
+    </div>
+    <div class="prod-grid" id="featured"></div>
+  </section>
+
+  <section class="salon">
+    <div class="wrap">
+      <div class="salon-visual">
+        <img src="https://images.unsplash.com/photo-1612366747681-e4ca6992b1e9?w=1100&q=70&auto=format&fit=crop" alt="Café et viennoiserie au salon de thé">
+      </div>
+      <div>
+        <div class="eb" style="font-family:var(--font-script);font-size:27px;color:var(--color-accent)">une pause douceur</div>
+        <h2>Le salon de thé</h2>
+        <p>Installe-toi. Un café de torréfacteur, un chocolat chaud à l'ancienne ou une théière à partager — avec la pâtisserie qui va bien. Le meilleur endroit du quartier pour souffler un instant.</p>
+        <button class="btn btn-primary" data-go="carte">Découvrir les boissons</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head">
+      <div class="eb">à midi</div>
+      <h2>Le déjeuner sur le pouce</h2>
+      <div class="under"></div>
+    </div>
+    <div class="prod-grid" id="lunch"></div>
+  </section>
+
+  <div class="info">
+    <div class="wrap">
+      <div>
+        <h4>Nos horaires</h4>
+        <p>Mardi – Vendredi : 6h30 – 19h30<br>Samedi : 7h – 19h30<br>Dimanche : 7h – 13h<br>Lundi : fermé</p>
+      </div>
+      <div>
+        <h4>Nous trouver</h4>
+        <p>12, rue des Boulangers<br>75011 Paris<br>Métro Charonne (ligne 9)</p>
+      </div>
+      <div>
+        <h4>Commander</h4>
+        <p>Click &amp; collect dès la veille.<br>Pains spéciaux &amp; gâteaux<br>sur commande 48h à l'avance.<br>01 43 00 00 00</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="news wrap">
+    <div class="news-box">
+      <div>
+        <h2>Reste au parfum des fournées</h2>
+        <p>Pain spécial du week-end, gâteau de saison, fermetures : on t'écrit juste quand ça vaut le coup. Promis, pas de spam.</p>
+      </div>
+      <form class="field" onsubmit="return apcSub(event)">
+        <input type="email" placeholder="ton e-mail" required aria-label="e-mail">
+        <button class="btn btn-primary" type="submit">Je m'inscris</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============ LA CARTE ============ -->
+<div class="screen" id="carte">
+  <section class="menu-hero">
+    <div class="wrap">
+      <div class="eyebrow" style="font-family:var(--font-script);font-size:29px;color:var(--confiture-500)">à déguster sur place ou à emporter</div>
+      <h1 style="font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em;margin:4px 0 0">La carte</h1>
+      <p style="font-size:17px;color:var(--color-text-muted);max-width:52ch;margin:14px 0 0;line-height:1.6">Tout est fait maison, ici même. Les prix, on les garde tout doux — le bon pain, c'est pour tout le quartier.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="menu-cols" id="menu-cols"></div>
+  </div>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="screen" id="contact">
+  <section class="menu-hero">
+    <div class="wrap">
+      <div class="eyebrow" style="font-family:var(--font-script);font-size:29px;color:var(--confiture-500)">on t'attend</div>
+      <h1 style="font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em;margin:4px 0 0">Nous trouver</h1>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="cinfo">
+        <div class="line">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="k">Adresse</div><div class="v">12, rue des Boulangers<small>75011 Paris — Métro Charonne</small></div></div>
+        </div>
+        <div class="line">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="k">Horaires</div><div class="v">Mar – Sam : 6h30 – 19h30<small>Dim : 7h – 13h · Lundi fermé</small></div></div>
+        </div>
+        <div class="line">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.4 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><div class="k">Téléphone</div><div class="v">01 43 00 00 00<small>Commandes &amp; gâteaux sur mesure</small></div></div>
+        </div>
+        <div class="line">
+          <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><div class="k">E-mail</div><div class="v">bonjour@aupainchaud.fr</div></div>
+        </div>
+        <div class="map" style="margin-top:22px">
+          <div class="pin"><div class="dot"></div><div class="lbl">Au Pain Chaud</div></div>
+        </div>
+      </div>
+      <div class="form">
+        <h2 style="font-family:var(--font-display);font-size:24px;font-weight:800;margin:0 0 4px">Un mot, une commande&nbsp;?</h2>
+        <p style="margin:0 0 20px;color:var(--color-text-muted);font-size:14.5px;line-height:1.5">Gâteau d'anniversaire, buffet, question — écris-nous, on te répond vite.</p>
+        <form onsubmit="return apcSub(event)">
+          <label>Ton prénom</label>
+          <input type="text" placeholder="Camille" required>
+          <label>E-mail</label>
+          <input type="email" placeholder="camille@email.fr" required>
+          <label>Ton message</label>
+          <textarea rows="4" placeholder="Je voudrais commander un fraisier pour 8 personnes…"></textarea>
+          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Envoyer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div style="max-width:260px">
+      <div class="nm">Au Pain Chaud</div>
+      <div class="sig">le bon pain, chaque matin</div>
+      <p style="color:rgba(247,237,217,.7);font-size:14px;line-height:1.6;margin:12px 0 0">Boulangerie · Pâtisserie · Salon de thé, au cœur du 11ᵉ depuis 2026.</p>
+    </div>
+    <div class="foot-col">
+      <h5>La maison</h5>
+      <a data-go="carte">La carte</a>
+      <a data-go="accueil">Le salon de thé</a>
+      <a data-go="contact">Nous trouver</a>
+    </div>
+    <div class="foot-col">
+      <h5>Horaires</h5>
+      <a>Mar – Ven : 6h30 – 19h30</a>
+      <a>Samedi : 7h – 19h30</a>
+      <a>Dimanche : 7h – 13h</a>
+    </div>
+    <div class="foot-col">
+      <h5>Suivre</h5>
+      <a>Instagram</a>
+      <a>Facebook</a>
+      <a>bonjour@aupainchaud.fr</a>
+    </div>
+  </div>
+  <div class="wrap copy">© 2026 Au Pain Chaud — Fait avec amour, rue des Boulangers.</div>
+</footer>
+
+<div class="toast" id="toast"><span class="n" id="toast-n">1</span><span>ajouté au panier</span></div>
+
+<script>
+  const IMG = function(id,w){ return 'https://images.unsplash.com/photo-'+id+'?w='+(w||760)+'&q=70&auto=format&fit=crop'; };
+
+  const featured = [
+    {n:'Croissant au beurre', d:'Pur beurre AOP, feuilletage maison.', p:'1,30', b:'Sorti du four', bc:'crust', img:IMG('1555507036-ab1f4038808a')},
+    {n:'Pain au chocolat', d:'Deux barres de chocolat noir.', p:'1,40', b:'', bc:'', img:IMG('1691480162735-9b91238080f6')},
+    {n:'Baguette de tradition', d:'Croûte dorée, mie alvéolée.', p:'1,20', b:'Best-seller', bc:'solid', img:IMG('1585219644804-af713376a976')},
+    {n:'Chausson aux pommes', d:'Pommes fondantes, pointe de cannelle.', p:'1,80', b:'Nouveau', bc:'confiture', img:IMG('1567752588693-ad10a647c5a3')}
+  ];
+  const lunch = [
+    {n:'Jambon-beurre', d:'Baguette tradition, jambon supérieur, beurre doux.', p:'4,50', b:'', bc:'', img:IMG('1599819055803-717bba43890f')},
+    {n:'Poulet crudités', d:'Poulet rôti, salade, tomate, mayo maison.', p:'5,20', b:'', bc:'', img:IMG('1587912001191-0cd4f14fd89e')},
+    {n:'Végé chèvre-miel', d:'Chèvre frais, miel, roquette, noix.', p:'5,50', b:'Végé', bc:'fresh', img:IMG('1651604033534-e66b281f1981')},
+    {n:'Quiche lorraine', d:'Pâte brisée maison, lardons, crème.', p:'4,80', b:'', bc:'', img:IMG('1620830958756-46335282c574')}
+  ];
+  const badgeCss = {crust:'background:#EFE0C4;color:#834D17', solid:'background:#A5641F;color:#FCF6EA', confiture:'background:#F6E0DE;color:#872722', fresh:'background:#E8EDD9;color:#63704A'};
+
+  function card(item){
+    const badge = item.b ? '<span class="badge" style="'+(badgeCss[item.bc]||badgeCss.crust)+'">'+item.b+'</span>' : '';
+    return '<div class="card" onclick="addCart()">'+
+      '<div class="ph"><img src="'+item.img+'" alt="'+item.n+'" loading="lazy">'+badge+'</div>'+
+      '<div class="pbody"><h3>'+item.n+'</h3><p>'+item.d+'</p><div class="pfoot">'+
+      '<span class="price">'+item.p+'&nbsp;€</span>'+
+      '<button class="add" onclick="event.stopPropagation();addCart()">J\'en prends</button></div></div></div>';
+  }
+  document.getElementById('featured').innerHTML = featured.map(card).join('');
+  document.getElementById('lunch').innerHTML = lunch.map(card).join('');
+
+  // Menu (carte) data
+  const menu = [
+    {cat:'Viennoiseries', note:'sorties du four toute la matinée', items:[
+      ['Croissant au beurre','pur beurre AOP','1,30'],
+      ['Pain au chocolat','chocolat noir','1,40'],
+      ['Chausson aux pommes','pommes & cannelle','1,80'],
+      ['Pain aux raisins','crème pâtissière','1,80'],
+      ['Chouquettes (x6)','sucre perlé','2,50']
+    ]},
+    {cat:'Pains', note:'', items:[
+      ['Baguette de tradition','','1,20'],
+      ['Pain de campagne','au levain, 500 g','3,20'],
+      ['Pain complet','farine bio T110','3,40'],
+      ['Pain aux céréales','5 graines','3,60'],
+      ['Fougasse aux olives','','3,80']
+    ]},
+    {cat:'Pâtisseries', note:'la vitrine change au fil des saisons', items:[
+      ['Éclair au chocolat','','3,80'],
+      ['Tarte au citron meringuée','','4,20'],
+      ['Paris-Brest','praliné maison','4,50'],
+      ['Fraisier (part)','de saison','4,80'],
+      ['Flan pâtissier','à l\'ancienne','3,50']
+    ]},
+    {cat:'Salon de thé', note:'à savourer sur place', items:[
+      ['Café / Expresso','torréfacteur de Belleville','1,80'],
+      ['Grand crème','','3,20'],
+      ['Chocolat chaud','à l\'ancienne, chantilly','4,20'],
+      ['Théière (2 tasses)','sélection de la maison','5,00'],
+      ['Formule goûter','boisson + pâtisserie','6,50']
+    ]},
+    {cat:'Déjeuner', note:'', items:[
+      ['Jambon-beurre','','4,50'],
+      ['Poulet crudités','','5,20'],
+      ['Végé chèvre-miel','','5,50'],
+      ['Quiche lorraine','','4,80'],
+      ['Formule midi','sandwich + boisson + dessert','9,90']
+    ]},
+    {cat:'Sur commande', note:'48h à l\'avance', items:[
+      ['Gâteau d\'anniversaire','dès','24,00'],
+      ['Galette des rois (6 pers.)','','18,00'],
+      ['Buffet salé (par pers.)','','7,50'],
+      ['Pièce montée','sur devis','—']
+    ]}
+  ];
+  function menuCol(m){
+    const rows = m.items.map(function(it){
+      return '<div class="mrow"><span class="mn">'+it[0]+'</span>'+
+        (it[1]?'<span class="md">'+it[1]+'</span>':'')+
+        '<span class="leader"></span><span class="mp">'+(it[2]==='—'?'sur devis':it[2]+' €')+'</span></div>';
+    }).join('');
+    return '<div class="mcat"><h3>'+m.cat+'</h3>'+(m.note?'<div class="mnote">'+m.note+'</div>':'')+
+      '<div style="margin-top:10px">'+rows+'</div></div>';
+  }
+  // split menu into 2 columns
+  const half = Math.ceil(menu.length/2);
+  const colA = menu.slice(0,half).map(menuCol).join('');
+  const colB = menu.slice(half).map(menuCol).join('');
+  document.getElementById('menu-cols').innerHTML = '<div>'+colA+'</div><div>'+colB+'</div>';
+
+  // Navigation
+  function go(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active', s.id===id);});
+    document.querySelectorAll('.navlink').forEach(function(l){l.classList.toggle('active', l.dataset.go===id);});
+    window.scrollTo({top:0});
+  }
+  document.addEventListener('click', function(e){
+    const t = e.target.closest('[data-go]');
+    if(t){ e.preventDefault(); go(t.dataset.go); }
+  });
+
+  // Cart toast
+  let count = 0, toastT;
+  window.addCart = function(){
+    count++;
+    const el = document.getElementById('toast');
+    document.getElementById('toast-n').textContent = count;
+    el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove('show'); }, 1600);
+  };
+  window.apcSub = function(e){ e.preventDefault(); e.target.reset && e.target.reset(); addCartMsg('Merci — c\'est noté !'); return false; };
+  function addCartMsg(msg){
+    const el = document.getElementById('toast');
+    document.getElementById('toast-n').style.display='none';
+    el.querySelector('span:last-child').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove('show'); document.getElementById('toast-n').style.display=''; el.querySelector('span:last-child').textContent='ajouté au panier'; }, 1800);
+  }
+</script>
+</body>
+</html>

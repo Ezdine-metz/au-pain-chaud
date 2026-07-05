@@ -1,0 +1,36 @@
+<!-- @dsCard group="Colors" viewport="700x180" subtitle="Rôles sémantiques en situation" name="Sémantiques en situation" -->
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;font-family:var(--font-body);background:var(--color-bg);padding:18px;color:var(--color-text)}
+  .wrap{display:flex;gap:14px;align-items:stretch}
+  .card{flex:1;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:16px}
+  h4{font-family:var(--font-display);margin:0 0 4px;font-size:16px;color:var(--color-text)}
+  p{margin:0 0 12px;font-size:12.5px;color:var(--color-text-muted)}
+  .price{font-family:var(--font-display);color:var(--color-price);font-weight:700;font-size:20px}
+  .btn{display:inline-block;background:var(--color-primary);color:var(--color-primary-contrast);border-radius:var(--radius-pill);padding:9px 18px;font-weight:700;font-size:13px}
+  .list{display:flex;flex-direction:column;gap:9px;font-size:12.5px}
+  .li{display:flex;align-items:center;gap:9px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  code{font-family:var(--font-body);color:var(--color-text-soft);font-size:11px}
+</style></head><body>
+  <div class="wrap">
+    <div class="card">
+      <h4>Croissant au beurre</h4>
+      <p>Pur beurre AOP, feuilletage maison.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="price">1,30&nbsp;€</span>
+        <span class="btn">J'en prends</span>
+      </div>
+    </div>
+    <div class="card" style="background:var(--color-surface-warm)">
+      <div class="list">
+        <div class="li"><span class="dot" style="background:var(--color-primary)"></span><span><b>primary</b> · <code>--color-primary</code></span></div>
+        <div class="li"><span class="dot" style="background:var(--color-accent)"></span><span><b>accent / prix</b> · <code>--color-accent</code></span></div>
+        <div class="li"><span class="dot" style="background:var(--color-fresh)"></span><span><b>fraîcheur</b> · <code>--color-fresh</code></span></div>
+        <div class="li"><span class="dot" style="background:var(--color-highlight)"></span><span><b>surbrillance</b> · <code>--color-highlight</code></span></div>
+        <div class="li"><span class="dot" style="background:var(--color-text);"></span><span><b>texte</b> · <code>--color-text</code></span></div>
+      </div>
+    </div>
+  </div>
+</body></html>

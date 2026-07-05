@@ -1,0 +1,38 @@
+/* Au Pain Chaud — Typography
+   Bitter (slab serif chaleureux) pour titres, Karla (sans humaniste) pour le
+   texte, Caveat (manuscrit) en touche gourmande, rare et décorative. */
+:root {
+  --font-display: 'Bitter', Georgia, 'Times New Roman', serif;
+  --font-body:    'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script:  'Caveat', 'Bradley Hand', cursive;
+
+  /* Échelle typographique */
+  --text-xs:   0.75rem;   /* 12 */
+  --text-sm:   0.875rem;  /* 14 */
+  --text-base: 1rem;      /* 16 */
+  --text-lg:   1.125rem;  /* 18 */
+  --text-xl:   1.375rem;  /* 22 */
+  --text-2xl:  1.75rem;   /* 28 */
+  --text-3xl:  2.25rem;   /* 36 */
+  --text-4xl:  3rem;      /* 48 */
+  --text-5xl:  4rem;      /* 64 */
+
+  /* Graisses */
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+  --weight-bold:    700;
+  --weight-black:   800;
+
+  /* Interlignes */
+  --leading-tight:   1.1;
+  --leading-snug:    1.25;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.7;
+
+  /* Interlettrage */
+  --tracking-tight:   -0.02em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.04em;
+  --tracking-caps:    0.14em; /* petites capitales / labels */
+}

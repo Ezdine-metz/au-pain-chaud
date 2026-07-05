@@ -1,0 +1,15 @@
+node_modules/
+*.log
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+.deploy/
+includes/config.php
+config.php
+.DS_Store
+Thumbs.db
